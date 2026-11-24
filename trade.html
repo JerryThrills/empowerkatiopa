@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade Directory | Empower Katiopa Verified Suppliers & Products</title>
+  <meta name="description" content="Browse vetted African companies and export-ready product specifications across agro-processing, shea, clean energy, textiles, and ICT.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://empowerkatiopa.com/trade.html">
+  <link rel="alternate" hreflang="en" href="https://empowerkatiopa.com/trade.html">
+  <link rel="alternate" hreflang="fr" href="https://empowerkatiopa.com/trade.html?lang=fr">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trade Directory | Empower Katiopa Verified Suppliers & Products">
+  <meta property="og:description" content="Search and filter verified companies, technical product sheets, and production capacities across the Empower Katiopa pilot.">
+  <meta property="og:image" content="https://empowerkatiopa.com/assets/img/logo.png">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/katiopa.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="section-dark" style="padding:52px 0;">
+      <div class="container">
+        <span class="eyebrow">DIGITAL TRADE DISCOVERY</span>
+        <h1 style="font-size:2.4rem;margin-bottom:10px;">Verified Company & Product Directory</h1>
+        <p style="color:#C8C8D4;max-width:700px;">Filter vetted Burkinabè and regional suppliers by sector, country, or product specification and send moderated commercial enquiries.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="form-card" style="margin-bottom:32px;padding:22px;">
+          <div class="sourcing-bar" style="box-shadow:none;border:none;padding:0;">
+            <input type="text" id="filterKeyword" placeholder="Filter by product, company, certification or keyword...">
+            <select id="filterSector">
+              <option value="">All Sectors</option>
+              <option value="Agro-Processing & Dried Fruits">Agro-Processing & Dried Fruits</option>
+              <option value="Cosmetics & Shea Processing">Cosmetics & Shea Processing</option>
+              <option value="Clean Energy & Infrastructure">Clean Energy & Infrastructure</option>
+              <option value="Textiles & Ethical Fashion">Textiles & Ethical Fashion</option>
+              <option value="Grains, Oilseeds & Agri-Commodities">Grains, Oilseeds & Agri-Commodities</option>
+              <option value="ICT & Digital Services">ICT & Digital Services</option>
+            </select>
+            <select id="filterCountry">
+              <option value="">All Countries</option>
+              <option value="Burkina Faso">Burkina Faso</option>
+              <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+              <option value="Ghana">Ghana</option>
+            </select>
+            <div style="display:flex;align-items:center;font-weight:800;color:var(--gold-dark);padding:0 10px;" id="directoryCount">Loading...</div>
+          </div>
+        </div>
+
+        <div class="grid-3" id="tradeDirectoryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data-store.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

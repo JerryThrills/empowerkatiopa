@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# Force HTTPS on cPanel production
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Serve extensionless HTML routes cleanly (e.g. /trade -> trade.html)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^([^/]+)/?$ $1.html [L]
+
+# Block direct HTTP access to database SQL files
+RewriteRule ^database/ - [F,L]
+
+# Enable GZIP compression for faster page loads & SEO performance
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

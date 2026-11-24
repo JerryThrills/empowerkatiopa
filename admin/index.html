@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Control Centre | Empower Katiopa</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="stylesheet" href="../assets/css/katiopa.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="../assets/img/logo.png" alt="Logo" style="height:44px;">
+        <div>
+          <strong style="color:var(--gold-bright);display:block;">KATIOPA ADMIN</strong>
+          <small id="staffBadge" style="color:#AAA;">Administrator</small>
+        </div>
+      </div>
+
+      <ul class="admin-nav">
+        <li><button type="button" class="active" onclick="showTab('overview', this)">Overview & Metrics</button></li>
+        <li><button type="button" onclick="showTab('companies', this)">Companies & Products</button></li>
+        <li><button type="button" onclick="showTab('support', this)">Support Requests (7 Areas)</button></li>
+        <li><button type="button" onclick="showTab('enquiries', this)">Buyer & Investor Enquiries</button></li>
+        <li><button type="button" onclick="showTab('suppliers', this)">Supplier Applications</button></li>
+        <li><button type="button" onclick="logoutAdmin()" style="color:#F87171;margin-top:24px;">Sign Out</button></li>
+      </ul>
+    </aside>
+
+    <main class="admin-main">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1 style="font-size:1.75rem;">Operational Control Centre</h1>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Burkina Faso Pilot Moderation, Catalogue Publishing & Enquiry Routing</p>
+        </div>
+        <a href="../index.html" target="_blank" class="btn-dark" style="padding:9px 16px;font-size:0.84rem;">View Public Site ↗</a>
+      </div>
+
+      <section id="tab-overview">
+        <div class="grid-4" style="margin-bottom:28px;">
+          <div class="form-card" style="padding:20px;"><small>Published Companies</small><h2 id="statCompanies" style="font-size:2rem;color:var(--gold-dark);">0</h2></div>
+          <div class="form-card" style="padding:20px;"><small>Support Requests</small><h2 id="statSupport" style="font-size:2rem;color:var(--gold-dark);">0</h2></div>
+          <div class="form-card" style="padding:20px;"><small>Buyer Enquiries</small><h2 id="statEnquiries" style="font-size:2rem;color:var(--gold-dark);">0</h2></div>
+          <div class="form-card" style="padding:20px;"><small>Supplier Applications</small><h2 id="statSuppliers" style="font-size:2rem;color:var(--gold-dark);">0</h2></div>
+        </div>
+
+        <div class="form-card">
+          <h3 style="margin-bottom:16px;">+ Onboard New Pilot Company & Product</h3>
+          <form id="adminAddCompanyForm" class="form-grid">
+            <div class="form-group"><label>Company Name *</label><input type="text" id="newCoName" class="form-control" required></div>
+            <div class="form-group"><label>Country *</label><input type="text" id="newCoCountry" class="form-control" value="Burkina Faso" required></div>
+            <div class="form-group"><label>City *</label><input type="text" id="newCoCity" class="form-control" value="Ouagadougou" required></div>
+            <div class="form-group"><label>Sector *</label><input type="text" id="newCoSector" class="form-control" placeholder="Agro-Processing & Dried Fruits" required></div>
+            <div class="form-group"><label>Product Title (EN) *</label><input type="text" id="newProdEn" class="form-control" required></div>
+            <div class="form-group"><label>Product Title (FR) *</label><input type="text" id="newProdFr" class="form-control" required></div>
+            <div class="form-group full"><label>Company Overview (EN) *</label><textarea id="newCoOverEn" rows="2" class="form-control" required></textarea></div>
+            <div class="form-group full"><label>Company Overview (FR) *</label><textarea id="newCoOverFr" rows="2" class="form-control" required></textarea></div>
+            <div class="form-group"><label>Annual Capacity</label><input type="text" id="newCoCap" class="form-control" placeholder="100 MT / Year"></div>
+            <div class="form-group"><label>Certifications</label><input type="text" id="newCoCert" class="form-control" placeholder="HACCP, Organic"></div>
+            <div class="form-group full"><button type="submit" class="btn-gold">Approve & Publish to Directory</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="tab-companies" style="display:none;">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Country</th><th>Sector</th><th>Product</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="adminCompaniesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-support" style="display:none;">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Sector</th><th>Selected Service Areas</th><th>Contact</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="adminSupportBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-enquiries" style="display:none;">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Target</th><th>Buyer & Company</th><th>Country</th><th>Scope</th><th>Status</th></tr></thead>
+            <tbody id="adminEnquiriesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-suppliers" style="display:none;">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Applicant Company</th><th>Country</th><th>Sector</th><th>Capacity</th><th>Contact</th><th>Status</th></tr></thead>
+            <tbody id="adminSuppliersBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/data-store.js"></script>
+  <script src="../assets/js/api-client.js"></script>
+  <script>
+    const sess = JSON.parse(sessionStorage.getItem('ek_admin_logged_in') || 'null');
+    if (!sess) window.location.href = 'login.html';
+    document.getElementById('staffBadge').textContent = `${sess.role} • ${sess.email}`;
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('ek_admin_logged_in');
+      window.location.href = 'login.html';
+    }
+
+    function showTab(name, btn) {
+      ['overview', 'companies', 'support', 'enquiries', 'suppliers'].forEach(t => {
+        document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
+      });
+      document.querySelectorAll('.admin-nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    async function loadAdminData() {
+      const companies = await KatiopaAPI.getCompanies(true);
+      const support = await KatiopaAPI.getSupportRequests();
+      const enquiries = await KatiopaAPI.getEnquiries();
+      const suppliers = await KatiopaAPI.getSupplierApplications();
+
+      document.getElementById('statCompanies').textContent = companies.filter(c => c.status === 'published').length;
+      document.getElementById('statSupport').textContent = support.length;
+      document.getElementById('statEnquiries').textContent = enquiries.length;
+      document.getElementById('statSuppliers').textContent = suppliers.length;
+
+      document.getElementById('adminCompaniesBody').innerHTML = companies.map(c => `
+        <tr>
+          <td><strong>${c.name}</strong></td>
+          <td>${c.country}</td>
+          <td>${c.sector}</td>
+          <td>${c.products?.[0]?.title_en || '-'}</td>
+          <td><span class="badge-status status-${c.status}">${c.status}</span></td>
+          <td>
+            <button class="btn-outline-gold" style="padding:4px 10px;font-size:0.75rem;"
+              onclick="toggleCoStatus(${c.id}, '${c.status === 'published' ? 'archived' : 'published'}')">
+              ${c.status === 'published' ? 'Archive' : 'Publish'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('adminSupportBody').innerHTML = support.map(r => `
+        <tr>
+          <td><strong>${r.company_name}</strong><br><small>${r.country}</small></td>
+          <td>${r.sector}</td>
+          <td>${(r.service_areas || []).join('<br>')}</td>
+          <td>${r.contact_name}<br><small>${r.contact_email}</small></td>
+          <td><span class="badge-status status-${r.status}">${r.status}</span></td>
+          <td>
+            <button class="btn-gold" style="padding:4px 10px;font-size:0.75rem;"
+              onclick="markSupportResponded(${r.id})">Mark Responded</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('adminEnquiriesBody').innerHTML = enquiries.map(e => `
+        <tr>
+          <td><strong>${e.target_name}</strong></td>
+          <td>${e.buyer_name} (${e.buyer_company})<br><small>${e.buyer_email}</small></td>
+          <td>${e.buyer_country}</td>
+          <td>${e.quantity_or_budget || '-'}</td>
+          <td><span class="badge-status status-${e.status}">${e.status}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('adminSuppliersBody').innerHTML = suppliers.length
+        ? suppliers.map(s => `
+          <tr>
+            <td><strong>${s.company_name}</strong></td>
+            <td>${s.country}</td>
+            <td>${s.sector}</td>
+            <td>${s.capacity}</td>
+            <td>${s.contact_name}<br><small>${s.contact_email}</small></td>
+            <td><span class="badge-status status-${s.status}">${s.status}</span></td>
+          </tr>`).join('')
+        : '<tr><td colspan="6">No new supplier applications yet.</td></tr>';
+    }
+
+    async function toggleCoStatus(id, status) {
+      await KatiopaAPI.updateCompanyStatus(id, status);
+      loadAdminData();
+    }
+
+    async function markSupportResponded(id) {
+      await KatiopaAPI.updateSupportStatus(id, 'responded');
+      loadAdminData();
+    }
+
+    document.getElementById('adminAddCompanyForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      await KatiopaAPI.addCompany({
+        name: document.getElementById('newCoName').value,
+        country: document.getElementById('newCoCountry').value,
+        city: document.getElementById('newCoCity').value,
+        sector: document.getElementById('newCoSector').value,
+        overview_en: document.getElementById('newCoOverEn').value,
+        overview_fr: document.getElementById('newCoOverFr').value,
+        capacity: document.getElementById('newCoCap').value || 'Verified Pilot Capacity',
+        certifications: document.getElementById('newCoCert').value || 'Pilot Verified',
+        logo: '../assets/img/trade/7.png',
+        status: 'published',
+        products: [{
+          id: Date.now(),
+          title_en: document.getElementById('newProdEn').value,
+          title_fr: document.getElementById('newProdFr').value,
+          category: document.getElementById('newCoSector').value,
+          specs_en: document.getElementById('newCoOverEn').value,
+          specs_fr: document.getElementById('newCoOverFr').value,
+          packaging: 'Standard Export Packaging',
+          image: 'assets/img/trade/7.png',
+          status: 'published'
+        }]
+      });
+      e.target.reset();
+      alert('Company & product published to the Trade Directory!');
+      loadAdminData();
+    });
+
+    loadAdminData();
+  </script>
+</body>
+</html>

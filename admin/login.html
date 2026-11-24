@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff & Reviewer Login | Empower Katiopa Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="stylesheet" href="../assets/css/katiopa.css">
+</head>
+<body style="background:var(--black-void);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;">
+  <div class="form-card" style="max-width:440px;width:100%;">
+    <div style="text-align:center;margin-bottom:22px;">
+      <img src="../assets/img/logo.png" alt="Empower Katiopa" style="height:64px;margin:0 auto 12px;">
+      <h1 style="font-size:1.5rem;">Katiopa Control Centre</h1>
+      <p style="font-size:0.86rem;color:var(--text-muted);">Authorised Programme Administrators & Reviewers</p>
+    </div>
+
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label>Staff Email *</label>
+        <input type="email" id="adminEmail" class="form-control" value="admin@empowerkatiopa.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password *</label>
+        <input type="password" id="adminPass" class="form-control" value="KatiopaPilot2026!" required>
+      </div>
+      <div class="form-group">
+        <label>Role</label>
+        <select id="adminRole" class="form-control">
+          <option value="Administrator">Administrator (Full Access)</option>
+          <option value="Editor">Editor (Content & Translations)</option>
+          <option value="Reviewer">Reviewer (Quality & Approvals)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-gold" style="width:100%;">Sign In to Control Centre</button>
+    </form>
+
+    <p style="margin-top:16px;text-align:center;font-size:0.82rem;">
+      <a href="../index.html" style="color:var(--gold-dark);font-weight:700;">← Return to Public Platform</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('adminLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      sessionStorage.setItem('ek_admin_logged_in', JSON.stringify({
+        email: document.getElementById('adminEmail').value,
+        role: document.getElementById('adminRole').value
+      }));
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

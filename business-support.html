@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Support & Advisory Pathways | Empower Katiopa</title>
+  <meta name="description" content="Access seven structured business readiness, preparation, certification, finance, and market connection services.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://empowerkatiopa.com/business-support.html">
+  <link rel="alternate" hreflang="en" href="https://empowerkatiopa.com/business-support.html">
+  <link rel="alternate" hreflang="fr" href="https://empowerkatiopa.com/business-support.html?lang=fr">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Business Support & Advisory Pathways | Empower Katiopa">
+  <meta property="og:description" content="Structured business readiness support and intake workflow for enterprises joining Empower Katiopa.">
+  <meta property="og:image" content="https://empowerkatiopa.com/assets/img/logo.png">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/katiopa.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="section-dark" style="padding:56px 0;">
+      <div class="container">
+        <span class="eyebrow">BUSINESS SUPPORT PATHWAYS</span>
+        <h1 style="font-size:2.45rem;margin-bottom:12px;">Seven Structured Areas to Strengthen & Scale Your Business</h1>
+        <p style="color:#C8C8D4;max-width:740px;">Empower Katiopa diagnoses your readiness needs and routes your request to our advisory team and accredited technical partners.</p>
+      </div>
+    </section>
+
+    <section class="section section-dark" style="padding-top:0;">
+      <div class="container">
+        <div class="grid-4" id="sevenServicesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="request-form">
+      <div class="container" style="max-width:880px;">
+        <div class="section-header center">
+          <span class="card-tag">STRUCTURED INTAKE WORKFLOW</span>
+          <h2>Request Business Support</h2>
+          <p>1. Submit your needs → 2. Authorised staff review & assign → 3. Our team contacts you with next steps.</p>
+        </div>
+
+        <div id="supportSuccessBanner" style="display:none;background:#E7F6EC;border:1px solid #136F3A;color:#136F3A;padding:18px;border-radius:8px;margin-bottom:20px;font-weight:700;">
+          ✓ Thank you! Your Business Support request has been logged in the Empower Katiopa workflow. An advisor will contact you shortly.
+        </div>
+
+        <form id="businessSupportForm" class="form-card">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Company / Enterprise Name *</label>
+              <input type="text" id="supCompany" class="form-control" required placeholder="e.g. Faso Bio Karité SARL">
+            </div>
+            <div class="form-group">
+              <label>Country *</label>
+              <select id="supCountry" class="form-control" required>
+                <option value="Burkina Faso">Burkina Faso</option>
+                <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+                <option value="Ghana">Ghana</option>
+                <option value="Mali">Mali</option>
+                <option value="Senegal">Senegal</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Primary Business Sector *</label>
+              <select id="supSector" class="form-control" required>
+                <option value="Agro-Processing & Food">Agro-Processing & Food</option>
+                <option value="Cosmetics & Natural Ingredients">Cosmetics & Natural Ingredients</option>
+                <option value="Clean Energy & Infrastructure">Clean Energy & Infrastructure</option>
+                <option value="Textiles & Manufacturing">Textiles & Manufacturing</option>
+                <option value="ICT & Digital Services">ICT & Digital Services</option>
+                <option value="Other Sector">Other Sector</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Your Needs (Select one or more of the 7 Service Areas) *</label>
+              <div class="checkbox-grid">
+                <label class="checkbox-pill"><input type="checkbox" name="needs" value="01. Business Assessment & Development"> 01. Business Assessment & Development</label>
+                <label class="checkbox-pill"><input type="checkbox" name="needs" value="02. Business Preparation"> 02. Business Preparation</label>
+                <label class="checkbox-pill"><input type="checkbox" name="needs" value="03. Marketing & Digital Visibility"> 03. Marketing & Digital Visibility</label>
+                <label class="checkbox-pill"><input type="checkbox" name="needs" value="04. Training & Advisory"> 04. Training & Advisory</label>
+                <label class="checkbox-pill"><input type="checkbox" name="needs" value="05. Finance & Investment Readiness"> 05. Finance & Investment Readiness</label>
+                <label class="checkbox-pill"><input type="checkbox" name="needs" value="06. Certification, Labelling & Compliance"> 06. Certification, Labelling & Compliance</label>
+                <label class="checkbox-pill"><input type="checkbox" name="needs" value="07. Market Readiness & Connections"> 07. Market Readiness & Connections</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Contact Person Full Name *</label>
+              <input type="text" id="supContact" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="supEmail" class="form-control" required>
+            </div>
+            <div class="form-group full">
+              <label>Phone / WhatsApp Number *</label>
+              <input type="text" id="supPhone" class="form-control" required placeholder="+226 ...">
+            </div>
+            <div class="form-group full">
+              <label>Optional Description of Current Challenges & Objectives</label>
+              <textarea id="supMessage" rows="4" class="form-control" placeholder="Describe your products, target markets, or specific certification/financing goals..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-gold" style="width:100%;">Submit Business Support Request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data-store.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
